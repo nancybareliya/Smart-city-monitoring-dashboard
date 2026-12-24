@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.py[cod]
+.env
+citywatch.db
+.vscode/
+
+# Database and backup files
+*.db
+*.sqlite3
+citywatch_backup*

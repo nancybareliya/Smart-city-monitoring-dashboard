@@ -1,0 +1,40 @@
+import os
+import httpx
+from fastapi import HTTPException
+
+async def get_weather(latitude: float, longitude: float):
+    url = "https://api.open-meteo.com/v1/forecast"
+    params = {
+        "latitude": latitude, "longitude": longitude,
+        "current": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m",
+        "timezone": "auto"
+    }
+    async with httpx.AsyncClient(timeout=15) as client:
+        response = await client.get(url, params=params)
+        response.raise_for_status()
+        return response.json()
+
+async def get_air_quality(latitude: float, longitude: float):
+    url = "https://air-quality-api.open-meteo.com/v1/air-quality"
+    params = {
+        "latitude": latitude, "longitude": longitude,
+        "current": "pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,ozone,us_aqi",
+        "timezone": "auto"
+    }
+    async with httpx.AsyncClient(timeout=15) as client:
+        response = await client.get(url, params=params)
+        response.raise_for_status()
+        return response.json()
+
+async def get_traffic(latitude: float, longitude: float):
+    key = os.getenv("TOMTOM_API_KEY")
+    if not key:
+        raise HTTPException(503, "Traffic service needs a TomTom API key. Add TOMTOM_API_KEY to your .env file.")
+    url = f"https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json"
+    params = {"point": f"{latitude},{longitude}", "key": key}
+    async with httpx.AsyncClient(timeout=15) as client:
+        response = await client.get(url, params=params)
+        if response.status_code == 401:
+            raise HTTPException(502, "TomTom rejected the API key. Check TOMTOM_API_KEY.")
+        response.raise_for_status()
+        return response.json()

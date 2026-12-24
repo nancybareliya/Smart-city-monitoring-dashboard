@@ -1,0 +1,400 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--ink:#17233b;--muted:#77839a;--line:#e8edf4;--bg:#f5f7fb;--blue:#4169e1;--navy:#18243c;--green:#16a078}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+.sidebar{width:245px;background:var(--navy);color:#fff;position:fixed;inset:0 auto 0 0;padding:28px 18px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;padding:0 10px 42px}.brand-icon{width:42px;height:42px;border-radius:13px;background:#456be1;display:grid;place-items:center;font-size:25px}.brand b{display:block;font:800 19px Manrope}.brand small{font-size:9px;letter-spacing:1.5px;color:#9caac4}.sidebar nav{display:grid;gap:8px}.sidebar nav a{padding:14px 13px;color:#aab6cb;text-decoration:none;border-radius:10px;font-weight:600}.sidebar nav a span{margin-left:9px}.sidebar nav a.active,.sidebar nav a:hover{background:#293957;color:#fff}.sidebar-bottom{margin-top:auto;color:#b5c2d6;font-size:12px;padding:12px}.pulse,.live-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#21c58e;margin-right:8px}.main{margin-left:245px;padding:36px 4.2%;max-width:1700px}.topbar,.section-head{display:flex;justify-content:space-between;align-items:center;gap:20px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.6px;color:#8794a9;margin:0 0 9px}.topbar h1{font:800 29px Manrope;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;margin:0}.top-actions{display:flex;align-items:center;gap:15px}.live-pill,.tag{font-size:10px;letter-spacing:1px;font-weight:700;color:#138963}.live-pill{background:#e6f7f0;padding:9px 12px;border-radius:20px}.outline,.primary{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}.outline{background:white;border:1px solid var(--line);color:var(--ink)}.primary{background:var(--blue);color:white}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:30px 0 38px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px #1b315008}.stat{padding:20px}.stat-label{font-size:12px;color:#718097;font-weight:600;display:flex;justify-content:space-between}.stat-label span{color:#5474d9}.stat strong{display:block;font:800 30px Manrope;margin:13px 0 4px}.stat small{color:#9aa4b5;font-size:11px}.section{margin:36px 0}.section-head{margin-bottom:17px}.section-head h2{font:700 20px Manrope;margin:0}.tiny{font-size:11px}.live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.live-card{padding:20px}.card-head{display:flex;align-items:center;justify-content:space-between}.round-icon{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;font-size:18px}.weather{background:#fff4dd;color:#d89624}.air{background:#e8f5f1;color:#169b78}.traffic{background:#edf0ff;color:#526ee1}.live-card h3{font:800 28px Manrope;margin:17px 0 4px}.live-card>p{font-size:12px;color:var(--muted);min-height:18px}.detail-row{display:flex;justify-content:space-between;padding-top:12px;margin-top:12px;border-top:1px solid var(--line);font-size:11px;color:#8390a4}.detail-row b{color:#36445d}.note{font-size:11px;color:#929eb0;margin:10px 2px}.table-panel{overflow:hidden}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:15px 18px;border-bottom:1px solid #eff2f6;font-size:12px}th{color:#95a0b1;font-size:9px;letter-spacing:1px;background:#fbfcfe}td{color:#536078}.report-title{font-weight:700;color:#273650}.status{padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#fff4df;color:#bd8120}.status.Resolved{background:#e5f7ef;color:#16855f}.status.In.Progress{background:#eaf0ff;color:#4968cf}.action-btn{border:0;background:#f0f3fa;color:#5268a5;border-radius:6px;padding:6px 9px;cursor:pointer}.empty{text-align:center;color:#98a3b4;padding:28px}.form-panel{margin-top:18px;padding:23px}.form-panel h3,.analytics-panel h3{font:700 16px Manrope;margin:0 0 6px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}.form-grid label{font-size:11px;font-weight:700;color:#65738a}.form-grid input,.form-grid select,.form-grid textarea{display:block;width:100%;margin-top:7px;border:1px solid #e2e8f0;border-radius:8px;padding:11px;font:13px 'DM Sans';color:var(--ink);outline:none}.form-grid input:focus,.form-grid textarea:focus,.form-grid select:focus{border-color:#7590ee}.wide{grid-column:1/-1}.form-message{display:inline-block;margin-left:12px;font-size:12px;color:var(--green)}.analytics-panel{padding:22px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px}.bars{margin-top:18px;display:grid;gap:13px}.bar-row{display:grid;grid-template-columns:100px 1fr 25px;gap:10px;align-items:center;font-size:11px;color:#65738a}.bar-track{height:8px;background:#eff2f8;border-radius:10px;overflow:hidden}.bar-fill{height:100%;background:#5476e6;border-radius:10px}.summary-list{margin-top:18px}.summary-list div{padding:11px 0;border-bottom:1px solid var(--line);font-size:12px;display:flex;justify-content:space-between}.summary-list b{color:#344665}footer{text-align:center;color:#a0aaba;font-size:10px;padding:35px 0 15px}
+@media(max-width:1000px){.sidebar{width:190px}.main{margin-left:190px}.stats{grid-template-columns:repeat(2,1fr)}.live-grid{grid-template-columns:1fr}.analytics-panel{grid-template-columns:1fr}}@media(max-width:650px){.sidebar{position:static;width:auto;padding:14px}.brand{padding:0 8px 14px}.sidebar nav{display:flex;overflow:auto}.sidebar nav a{white-space:nowrap;padding:10px}.sidebar-bottom{display:none}.main{margin:0;padding:23px 16px}.topbar{align-items:flex-start;flex-direction:column}.topbar h1{font-size:24px}.stats{gap:10px}.stat{padding:14px}.stat strong{font-size:25px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.section-head{align-items:flex-start}.analytics-panel{gap:28px}}
+/* CITY EXPLORER */
+
+/* CITYWATCH LAYOUT CORRECTION */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 245px;
+    height: 100vh;
+    z-index: 1000;
+}
+
+.main {
+    position: relative;
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    max-width: none;
+    min-width: 0;
+    padding: 30px;
+    overflow-x: hidden;
+}
+
+.stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.live-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.section {
+    margin: 24px 0;
+}
+
+.places-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 14px;
+    }
+
+    .stats,
+    .live-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.explorer-search {
+    display: flex;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.explorer-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+}
+
+.explorer-search button,
+.explorer-categories button {
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 14px;
+    background: var(--blue);
+    color: white;
+    cursor: pointer;
+    font: inherit;
+}
+
+.explorer-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.explorer-categories button {
+    background: #eaf0ff;
+    color: var(--ink);
+}
+
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.place-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 5px 18px rgba(23, 35, 59, 0.05);
+}
+
+.place-category {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--blue);
+    background: #edf2ff;
+    border-radius: 20px;
+    padding: 5px 9px;
+}
+
+.place-card h3 {
+    margin: 12px 0 8px;
+    color: var(--ink);
+}
+
+.place-card p {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.place-card small {
+    display: block;
+    color: var(--muted);
+    margin: 12px 0;
+}
+
+.place-card a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .explorer-search {
+        flex-direction: column;
+    }
+}
+
+/* FIX SIDEBAR AND MAIN CONTENT */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+    background: var(--navy);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    max-width: none;
+    padding: 36px;
+    min-height: 100vh;
+}
+
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 23px 16px;
+    }
+}
+
+
+
+/* CITYWATCH GEMINI AI CHAT */
+
+.ai-chat-box {
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+#aiMessages {
+    min-height: 180px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 12px;
+    background: #f5f7fb;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.ai-message {
+    background: #e8f0ff;
+    color: #17233b;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin: 10px 0;
+    max-width: 85%;
+    overflow-wrap: anywhere;
+}
+
+.user-message {
+    background: #17233b;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin: 10px 0 10px auto;
+    max-width: 85%;
+    overflow-wrap: anywhere;
+}
+
+.ai-input-area {
+    display: flex;
+    gap: 10px;
+}
+
+.ai-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.ai-input-area button {
+    background: #4169e1;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.ai-input-area button:hover {
+    background: #284db8;
+}
+
+@media (max-width: 600px) {
+    .ai-input-area {
+        flex-direction: column;
+    }
+}
+
+
+/* CITYWATCH FINAL LAYOUT FIX */
+
+html {
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Main dashboard layout */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 245px;
+    height: 100vh;
+    z-index: 1000;
+}
+
+.main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    min-width: 0;
+    max-width: none;
+    padding: 28px;
+}
+
+/* Tablet */
+@media (max-width: 1000px) and (min-width: 651px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+        padding: 20px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 14px;
+    }
+}
+
+/* Section alignment */
+.section {
+    width: 100%;
+    min-width: 0;
+    max-width: 1400px;
+    margin: 0 auto 30px;
+}
+
+/* AI chat alignment */
+.ai-chat-box {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 18px 0;
+}
+
+#aiMessages {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.ai-message,
+.user-message {
+    max-width: 85%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ai-input-area {
+    display: flex;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ai-input-area input {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .ai-input-area {
+        flex-direction: column;
+    }
+}

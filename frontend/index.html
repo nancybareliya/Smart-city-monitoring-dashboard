@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CityWatch | Smart City Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+</head>
+<body>
+<aside class="sidebar">
+
+    
+<div class="brand"><span class="brand-icon">⌂</span><div><b>CityWatch</b><small>SMART CITY PLATFORM</small></div></div>
+    <nav>
+      <a class="active" href="#overview">▦ <span>Overview</span></a>
+      <a href="#live">◉ <span>Live Monitoring</span></a>
+      <a href="#reports">▤ <span>Citizen Reports</span></a>
+      <a href="#analytics">▥ <span>Analytics</span></a>
+      <a href="#explorer">📍 <span>City Explorer</span></a>
+    </nav>
+    <div class="sidebar-bottom"><span class="pulse"></span> System operational</div>
+  </aside>
+
+   <main class="main">
+<header class="topbar">
+  <div>
+    <p class="eyebrow">CITY OPERATIONS / OVERVIEW</p>
+    <h1>Smart City Dashboard</h1>
+    <p class="muted">Monitor your city. Understand what matters. Act faster.</p>
+  </div>
+
+  <div class="top-actions">
+    <label for="citySelector">Select City:</label>
+    <select id="citySelector">
+      <option value="Gwalior">Gwalior</option>
+      <option value="Bhopal">Bhopal</option>
+      <option value="Indore">Indore</option>
+      <option value="Ujjain">Ujjain</option>
+      <option value="Delhi">Delhi</option>
+    </select>
+    <span class="live-pill"><i></i> LIVE DATA</span>
+    <button class="outline" onclick="refreshAll()">↻ Refresh</button>
+  </div>
+</header>    <section id="overview" class="stats">
+      <article class="stat"><div class="stat-label">Total citizen reports <span>▤</span></div><strong id="totalReports">—</strong><small>All submitted reports</small></article>
+      <article class="stat"><div class="stat-label">Pending reports <span>◷</span></div><strong id="pendingReports">—</strong><small>Awaiting action</small></article>
+      <article class="stat"><div class="stat-label">In progress <span>↗</span></div><strong id="progressReports">—</strong><small>Being addressed</small></article>
+      <article class="stat"><div class="stat-label">Resolved reports <span>✓</span></div><strong id="resolvedReports">—</strong><small>Marked completed</small></article>
+    </section>
+    <section id="live" class="section">
+      <div class="section-head"><div><p class="eyebrow">ENVIRONMENT & MOBILITY</p><h2>Live city monitoring</h2></div><span class="muted tiny">Default location: Gwalior</span></div>
+      <div class="live-grid">
+        <article class="panel live-card"><div class="card-head"><span class="round-icon weather">☀</span><span class="tag">WEATHER</span></div><h3 id="temperature">--°C</h3><p id="weatherText">Loading current conditions…</p><div class="detail-row"><span>Humidity</span><b id="humidity">--</b></div><div class="detail-row"><span>Wind speed</span><b id="wind">--</b></div></article>
+        <article class="panel live-card"><div class="card-head"><span class="round-icon air">◌</span><span class="tag">AIR QUALITY</span></div><h3 id="aqi">--</h3><p id="aqiText">Loading air quality…</p><div class="detail-row"><span>PM2.5</span><b id="pm25">--</b></div><div class="detail-row"><span>PM10</span><b id="pm10">--</b></div></article>
+        <article class="panel live-card"><div class="card-head"><span class="round-icon traffic">⇄</span><span class="tag">TRAFFIC</span></div><h3 id="trafficSpeed">--</h3><p id="trafficText">TomTom traffic data</p><div class="detail-row"><span>Free flow</span><b id="freeFlow">--</b></div><div class="detail-row"><span>Travel time</span><b id="travelTime">--</b></div></article>
+      </div>
+      <p class="note">Live services use external providers. Traffic requires a TomTom API key configured in the backend .env file.</p>
+    </section>
+    <section id="reports" class="section">
+      <div class="section-head"><div><p class="eyebrow">CITIZEN ENGAGEMENT</p><h2>Citizen reports</h2></div><button class="primary" onclick="document.getElementById('reportForm').scrollIntoView({behavior:'smooth'})">＋ New report</button></div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>REPORT</th><th>CATEGORY</th><th>LOCATION</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="reportRows"><tr><td colspan="6" class="empty">Loading reports…</td></tr></tbody></table></div></div>
+      <form id="reportForm" class="panel form-panel"><div><p class="eyebrow">COMMUNITY VOICE</p><h3>Submit a city issue</h3><p class="muted">Help the city team identify and resolve local problems.</p></div><div class="form-grid"><label>Issue title<input name="title" required minlength="3" placeholder="e.g. Damaged road near market"></label><label>Category<select name="category"><option>Roads</option><option>Sanitation</option><option>Water</option><option>Streetlights</option><option>Traffic</option><option>Other</option></select></label><label>Location<input name="location" required placeholder="Area / locality"></label><label class="wide">Description<textarea name="description" required minlength="5" rows="3" placeholder="Describe the issue…"></textarea></label></div><button class="primary" type="submit">Submit report →</button><p id="formMessage" class="form-message"></p></form>
+    </section>
+    
+<section id="explorer" class="section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">DISCOVER YOUR CITY</p>
+      <h2>City Explorer</h2>
+      <p class="muted">Discover useful places and explore Gwalior.</p>
+    </div>
+  </div>
+
+  <div class="explorer-search">
+    <input type="text" id="citySearch" placeholder="Enter city name" value="Gwalior">
+    <button onclick="loadPlaces()">Search Places</button>
+  </div>
+
+  <div class="explorer-categories">
+    <button onclick="filterPlaces('All')">All</button>
+    <button onclick="filterPlaces('Historical')">Historical</button>
+    <button onclick="filterPlaces('Religious')">Religious</button>
+    <button onclick="filterPlaces('Education')">Education</button>
+    <button onclick="filterPlaces('Healthcare')">Healthcare</button>
+    <button onclick="filterPlaces('Food')">Food</button>
+    <button onclick="filterPlaces('Shopping')">Shopping</button>
+    <button onclick="filterPlaces('Transport')">Transport</button>
+    <button onclick="filterPlaces('Essentials')">Essentials</button>
+  </div>
+
+  <div id="placesContainer" class="places-grid">
+    <p>Loading places...</p>
+  </div>
+  </section>
+
+  <!-- City Explorer Map -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">EXPLORE LOCATIONS</p>
+        <h2>Gwalior Interactive Map</h2>
+        <p class="muted">Explore places across the city.</p>
+      </div>
+    </div>
+
+    <div id="cityMap" style="height: 450px; width: 100%; border-radius: 12px;"></div>
+  </section>
+
+  <section id="analytics" class="section">
+      <div class="section-head"><div><p class="eyebrow">INSIGHTS</p><h2>Report analytics</h2></div></div>
+      <div class="panel analytics-panel"><div><h3>Reports by category</h3><div id="categoryBars" class="bars"><p class="muted">Loading analytics…</p></div></div><div><h3>Operational snapshot</h3><p class="muted">Live summary generated from the SQLite reports database.</p><div id="analyticsSummary" class="summary-list"></div></div></div>
+    </section>
+
+<!-- CityWatch Gemini AI Assistant -->
+<section class="section" id="aiAssistant">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">POWERED BY GOOGLE GEMINI</p>
+            <h2>CityWatch AI Assistant</h2>
+            <p class="muted">Ask questions about your city.</p>
+        </div>
+    </div>
+
+    <div class="ai-chat-box">
+        <div id="aiMessages">
+            <p class="ai-message">
+                Hello! I am CityWatch AI. How can I help you?
+            </p>
+        </div>
+
+        <div class="ai-input-area">
+            <input
+                type="text"
+                id="aiQuestion"
+                placeholder="Ask something about your city..."
+            >
+            <button onclick="askCityAI()">Send</button>
+        </div>
+    </div>
+</section>
+
+    <footer>CityWatch · Smart City Monitoring and Analytics · Academic Project</footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body></html>
