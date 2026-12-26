@@ -1,4 +1,5 @@
 import time
+import json
 from fastapi import APIRouter, Query, HTTPException
 from app.database import get_connection
 from app.services.external_apis import get_weather, get_air_quality, get_traffic
@@ -32,46 +33,53 @@ weather_cache = {}
 WEATHER_CACHE_DURATION = 600
 
 
+
 @router.get("/weather")
 async def weather(
     city: str | None = Query(default=None),
     latitude: float | None = Query(default=None, ge=-90, le=90),
     longitude: float | None = Query(default=None, ge=-180, le=180)
 ):
+    # Get city coordinates
+    lat, lon = get_city_coordinates(city, latitude, longitude)
+
+    cache_key = (lat, lon)
+    current_time = time.time()
+
+    # Check cache
+    cached = weather_cache.get(cache_key)
+
+    if cached:
+        saved_time, saved_data = cached
+
+        # Return fresh cached data
+        if current_time - saved_time < WEATHER_CACHE_DURATION:
+            return saved_data
+
     try:
-        lat, lon = get_city_coordinates(city, latitude, longitude)
-
-        cache_key = (lat, lon)
-        current_time = time.time()
-
-        # Check whether cached weather data is still valid
-        cached = weather_cache.get(cache_key)
-
-        if cached:
-            saved_time, saved_data = cached
-
-            if current_time - saved_time < WEATHER_CACHE_DURATION:
-                return saved_data
-
-        # Fetch fresh weather data
+        # Fetch fresh weather
         weather_data = await get_weather(lat, lon)
 
-        # Save fresh data in cache
-        weather_cache[cache_key] = (current_time, weather_data)
+        # Save successful response
+        weather_cache[cache_key] = (time.time(), weather_data)
 
         return weather_data
 
     except HTTPException:
+        # Return older cached data if available
+        if cached:
+            return cached[1]
         raise
-    except Exception as exc:
-        # If the weather provider fails, use previously cached data if available
-        cached = weather_cache.get(cache_key) if "cache_key" in locals() else None
 
+    except Exception as exc:
+        # Return older cached data if available
         if cached:
             return cached[1]
 
-        raise HTTPException(502, f"Weather service unavailable: {exc}")
-
+        raise HTTPException(
+            status_code=502,
+            detail=f"Weather service unavailable: {exc}"
+        )
 
 
 @router.get("/air-quality")

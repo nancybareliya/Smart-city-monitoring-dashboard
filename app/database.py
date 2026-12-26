@@ -73,3 +73,20 @@ def init_db():
                 ALTER TABLE reports
                 ADD COLUMN city TEXT NOT NULL DEFAULT 'Gwalior'
             """)
+        # Store previously fetched weather data
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS weather_cache (
+                latitude REAL NOT NULL,
+                longitude REAL NOT NULL,
+                weather_data TEXT NOT NULL,
+                saved_at REAL NOT NULL,
+                PRIMARY KEY (latitude, longitude)
+            )
+        """)
+
+
+
+
+
+
+
