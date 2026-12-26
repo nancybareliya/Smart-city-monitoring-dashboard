@@ -55,3 +55,8 @@ The dashboard currently uses Gwalior coordinates (26.2183, 78.1828). Update `DEF
 - Traffic endpoint returns HTTP 503 until a TomTom API key is configured.
 - Live data requires internet access and can be temporarily unavailable if the provider is down.
 - This is an educational starter project. Before public deployment, add authentication, authorization, rate limiting, stricter CORS, logging, and production hosting configuration.
+## 🌐 Live Demo
+
+- **Dashboard:** https://smart-city-monitoring-dashboard.onrender.com
+- **API Documentation (Swagger):** https://smart-city-monitoring-dashboard.onrender.com/docs
+- **Health Check:** https://smart-city-monitoring-dashboard.onrender.com/health
